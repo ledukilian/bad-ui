@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BAD UI Museum – Accueil</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      cursor: default;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(45deg, #ff0000, #00ff00, #0000ff);
+      background-size: 400% 400%;
+      animation: bgShift 3s infinite alternate;
+      color: #222;
+    }
+
+    @keyframes bgShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(180deg); }
+    }
+
+    @keyframes tilt {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(0.5deg); }
+      100% { transform: rotate(-0.5deg); }
+    }
+
+    body {
+      animation: tilt 4s infinite alternate;
+    }
+
+    :focus {
+      outline: none;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: rgba(255, 255, 0, 0.7);
+      border-bottom: 5px dotted hotpink;
+    }
+
+    h1 {
+      font-size: 18px;
+      text-transform: uppercase;
+      animation: blink 0.6s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    main {
+      padding: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.7);
+      border: 5px double red;
+      box-shadow: 0 0 20px 5px yellow;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      margin: 0 0 5px;
+      text-shadow: 2px 2px 0px cyan, -1px -1px 0 magenta;
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 6px 10px;
+      background: #ff00ff;
+      color: yellow;
+      text-decoration: none;
+      border-radius: 10px 0 10px 0;
+      border: 3px groove lime;
+    }
+
+    .card a:hover {
+      background: black;
+      color: white;
+      transform: scale(1.2) rotate(-5deg);
+    }
+
+    footer {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 11px;
+      padding: 10px;
+      background: rgba(0,0,0,0.8);
+      color: #0f0;
+      border-top: 4px solid red;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BAD UI Museum</h1>
+    <p>Choisis ta torture visuelle / UX préférée.</p>
+  </header>
+  <main>
+    <div class="grid">
+      <div class="card">
+        <h2>🎯 Interactions absurdes</h2>
+        <p>Boutons qui fuient, inputs capricieux, checkbox impossible…</p>
+        <a href="interactions.html">Visiter</a>
+      </div>
+      <div class="card">
+        <h2>🎨 Design atroce</h2>
+        <p>Couleurs criardes, Comic Sans, gradients arc-en-ciel.</p>
+        <a href="design.html">Visiter</a>
+      </div>
+      <div class="card">
+        <h2>📐 Layout incohérent</h2>
+        <p>Tout en inline, scroll douteux, sections illisibles.</p>
+        <a href="layout.html">Visiter</a>
+      </div>
+      <div class="card">
+        <h2>🧭 Navigation chaotique</h2>
+        <p>Liens trompeurs, menus random, scroll aléatoire.</p>
+        <a href="navigation.html">Visiter</a>
+      </div>
+      <div class="card">
+        <h2>🧪 Formulaires impossibles</h2>
+        <p>.pizza obligatoire, nombres premiers, grenouilles.</p>
+        <a href="formulaires.html">Visiter</a>
+      </div>
+      <div class="card">
+        <h2>🧬 Animations WTF</h2>
+        <p>Boîte qui rebondit, hover grotesques.</p>
+        <a href="animations.html">Visiter</a>
+      </div>
+      <div class="card">
+        <h2>💀 Accessibilité cassée</h2>
+        <p>Tabindex bizarres, textes illisibles.</p>
+        <a href="accessibilite.html">Visiter</a>
+      </div>
+      <div class="card">
+        <h2>🧨 Cas absurdes</h2>
+        <p>Dark mode raté, horloge folle, “Supprimer mon compte”.</p>
+        <a href="absurde.html">Visiter</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    BAD UI Museum – À utiliser uniquement pour la pédagogie (et la rigolade).
+  </footer>
+</body>
+</html>

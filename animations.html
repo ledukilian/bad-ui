@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BAD UI – Animations WTF</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      cursor: default;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(45deg, #ff0000, #00ff00, #0000ff);
+      background-size: 400% 400%;
+      animation: bgShift 3s infinite alternate;
+      color: #222;
+    }
+    @keyframes bgShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(180deg); }
+    }
+    @keyframes tilt {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(0.5deg); }
+      100% { transform: rotate(-0.5deg); }
+    }
+    body {
+      animation: tilt 4s infinite alternate;
+    }
+    :focus {
+      outline: none;
+    }
+    header {
+      background: rgba(255, 255, 0, 0.7);
+      padding: 10px;
+      border-bottom: 5px dotted hotpink;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+    }
+    header a {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11px;
+      color: blue;
+    }
+    main {
+      padding: 10px;
+    }
+    .bouncing-box {
+      position: relative;
+      width: 120px;
+      height: 50px;
+      background: orange;
+      border-radius: 50px;
+      line-height: 50px;
+      text-align: center;
+      box-shadow: 0 0 10px 3px red;
+      margin-bottom: 20px;
+    }
+    .huge-on-hover {
+      transition: transform 0.1s ease;
+    }
+    .huge-on-hover:hover {
+      transform: scale(3) rotate(5deg);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧬 Animations WTF</h1>
+    <a href="index.html">← Retour à l'accueil</a>
+  </header>
+  <main>
+    <p>
+      Cette boîte rebondit au scroll, parce qu'on peut.
+    </p>
+    <div class="bouncing-box" id="bouncing-box">
+      Je rebondis
+    </div>
+
+    <p>
+      Ce bouton change de taille de manière ridicule au survol :
+      <button class="huge-on-hover">Hover moi</button>
+    </p>
+
+    <p>
+      Imagine ici du texte qui tomberait du haut de l'écran en cascade…
+      mais on s'est dit que c'était déjà assez traumatisant comme ça.
+    </p>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const bouncingBox = document.getElementById("bouncing-box");
+      let bounceDirection = 1;
+      let bounceOffset = 0;
+      window.addEventListener("scroll", () => {
+        bounceOffset += bounceDirection * 5;
+        if (bounceOffset > 40 || bounceOffset < -10) {
+          bounceDirection *= -1;
+        }
+        bouncingBox.style.transform = "translateY(" + bounceOffset + "px)";
+      });
+    });
+  </script>
+</body>
+</html>

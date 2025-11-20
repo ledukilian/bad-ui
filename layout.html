@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BAD UI – Layout incohérent</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      cursor: default;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(45deg, #ff0000, #00ff00, #0000ff);
+      background-size: 400% 400%;
+      animation: bgShift 3s infinite alternate;
+      color: #222;
+    }
+    @keyframes bgShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(180deg); }
+    }
+    @keyframes tilt {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(0.5deg); }
+      100% { transform: rotate(-0.5deg); }
+    }
+    body {
+      animation: tilt 4s infinite alternate;
+    }
+    :focus {
+      outline: none;
+    }
+    header {
+      background: rgba(255, 255, 0, 0.7);
+      padding: 10px;
+      border-bottom: 5px dotted hotpink;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+    }
+    header a {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11px;
+      color: blue;
+    }
+    main {
+      padding: 10px;
+    }
+    .inline-hell * {
+      display: inline;
+    }
+    .hidden-scroll-section {
+      height: 80vh;
+      border: 5px dotted #00f;
+      overflow: auto;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📐 Layout volontairement incohérent</h1>
+    <a href="index.html">← Retour à l'accueil</a>
+  </header>
+  <main>
+    <div class="inline-hell">
+      <p>
+        Tous les éléments de cette zone sont inline,
+        ce qui donne un gigantesque paragraphe
+        impossible à lire correctement, avec des titres, des
+        boutons, des liens, et même des listes qui se
+        retrouvent tous sur la même ligne, parce que pourquoi
+        pas, après tout.
+      </p>
+      <button>Bouton perdu</button>
+      <ul>
+        <li>Élément 1</li>
+        <li>Élément 2</li>
+        <li>Élément 3</li>
+      </ul>
+    </div>
+
+    <div class="hidden-scroll-section">
+      <p>
+        Scroll ici : le layout se comporte bizarrement, et certains
+        éléments semblent couper ou déborder sans raison évidente.
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+        Suspendisse pharetra malesuada eros, nec placerat lorem pretium sed.
+        Maecenas quis massa lobortis, convallis lectus et, commodo dolor. 
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </p>
+      <p>
+        Reviens en haut, ou pas. Ce bloc est volontairement trop long et mal
+        dimensionné.
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+        Suspendisse pharetra malesuada eros, nec placerat lorem pretium sed.
+        Maecenas quis massa lobortis, convallis lectus et, commodo dolor. 
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </p>
+    </div>
+  </main>
+</body>
+</html>

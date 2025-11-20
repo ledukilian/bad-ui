@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BAD UI – Cas absurdes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      cursor: default;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(45deg, #ff0000, #00ff00, #0000ff);
+      background-size: 400% 400%;
+      animation: bgShift 3s infinite alternate;
+      color: #222;
+    }
+    @keyframes bgShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(180deg); }
+    }
+    @keyframes tilt {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(0.5deg); }
+      100% { transform: rotate(-0.5deg); }
+    }
+    body {
+      animation: tilt 4s infinite alternate;
+    }
+    :focus {
+      outline: none;
+    }
+    header {
+      background: rgba(255, 255, 0, 0.7);
+      padding: 10px;
+      border-bottom: 5px dotted hotpink;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+    }
+    header a {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11px;
+      color: blue;
+    }
+    main {
+      padding: 10px;
+    }
+    .dark-mode-bad {
+      padding: 10px;
+      margin-top: 10px;
+      border: 3px solid black;
+      background: rgba(255,255,255,0.7);
+    }
+    .dark-mode-bad.dark-active {
+      background: #fff;
+      color: #000;
+    }
+    .dark-mode-bad.dark-active .dark-mode-bad-title {
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .rainbow-button {
+      padding: 10px 20px;
+      border: 4px ridge gold;
+      background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+      background-size: 400% 400%;
+      animation: rainbowMove 1s infinite linear;
+      color: white;
+      font-weight: bold;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px 5px white;
+    }
+    @keyframes rainbowMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧨 Cas totalement absurdes</h1>
+    <a href="index.html">← Retour à l'accueil</a>
+  </header>
+  <main>
+    <div class="dark-mode-bad" id="dark-mode-zone">
+      <div class="dark-mode-bad-title">Mode sombre ultra raté</div>
+      <p>
+        Ce mode sombre rend juste tout plus clair. C'est un choix assumé.
+      </p>
+      <button id="dark-mode-toggle" class="rainbow-button">
+        Activer / Désactiver le “dark mode”
+      </button>
+    </div>
+
+    <p style="margin-top:10px;">
+      Bouton “Supprimer mon compte” qui ne fait qu'ouvrir la console :
+    </p>
+    <button id="delete-account-btn">Supprimer mon compte</button>
+
+    <p style="margin-top:10px;">
+      Une horloge qui avance deux fois plus vite :
+      <span id="fast-clock"></span>
+    </p>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const darkZone = document.getElementById("dark-mode-zone");
+      const darkToggle = document.getElementById("dark-mode-toggle");
+      darkToggle.addEventListener("click", () => {
+        darkZone.classList.toggle("dark-active");
+      });
+
+      const deleteAccountBtn = document.getElementById("delete-account-btn");
+      deleteAccountBtn.addEventListener("click", () => {
+        console.log("Ton compte est totalement intact. Mais tu as cliqué sur Supprimer.");
+        alert("Ton compte N'EST PAS supprimé. Mais la console est contente.");
+      });
+
+      const fastClock = document.getElementById("fast-clock");
+      let fakeTime = Date.now();
+      setInterval(() => {
+        fakeTime += 2000;
+        const d = new Date(fakeTime);
+        fastClock.textContent = d.toLocaleTimeString();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

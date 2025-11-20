@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BAD UI – Interactions absurdes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      cursor: default;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(45deg, #ff0000, #00ff00, #0000ff);
+      background-size: 400% 400%;
+      animation: bgShift 3s infinite alternate;
+      color: #222;
+    }
+    @keyframes bgShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(180deg); }
+    }
+    @keyframes tilt {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(0.5deg); }
+      100% { transform: rotate(-0.5deg); }
+    }
+    body {
+      animation: tilt 4s infinite alternate;
+    }
+    :focus {
+      outline: none;
+    }
+    header {
+      background: rgba(255, 255, 0, 0.7);
+      padding: 10px;
+      border-bottom: 5px dotted hotpink;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+    }
+    header a {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11px;
+      color: blue;
+    }
+    main {
+      padding: 10px;
+    }
+    .tiny-text {
+      font-size: 9px;
+      color: #ccc;
+    }
+    .flee-button {
+      position: relative;
+      padding: 8px 14px;
+      background: #333;
+      color: white;
+      border-radius: 999px;
+      border: 2px solid red;
+      cursor: pointer;
+    }
+    .rainbow-button {
+      padding: 10px 20px;
+      border: 4px ridge gold;
+      background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+      background-size: 400% 400%;
+      animation: rainbowMove 1s infinite linear;
+      color: white;
+      font-weight: bold;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px 5px white;
+    }
+    @keyframes rainbowMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .emoji-cursor-zone {
+      border: 4px groove #ff00ff;
+      padding: 10px;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 18px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎯 Interactions absurdes</h1>
+    <a href="index.html">← Retour à l'accueil</a>
+  </header>
+  <main>
+    <p class="tiny-text">
+      Interagis avec les éléments ci-dessous. Si tu y arrives.
+    </p>
+
+    <button id="flee-btn" class="flee-button">
+      Bouton qui fuit la souris
+    </button>
+
+    <div style="margin-top:10px;">
+      <button id="self-click-btn" class="rainbow-button">
+        Je clique tout seul
+      </button>
+      <div id="self-click-log" class="tiny-text">
+        Nombre de clics auto : 0
+      </div>
+    </div>
+
+    <div style="margin-top:10px;">
+      <label for="chaos-input">Tape ici (le texte sera remplacé aléatoirement) :</label><br>
+      <input id="chaos-input" type="text" placeholder="Bonne chance">
+    </div>
+
+    <div style="margin-top:10px;">
+      <label>
+        <input type="checkbox" id="pixel-perfect-checkbox">
+        Cocher cette checkbox (précision au pixel requise)
+      </label>
+      <div class="tiny-text">
+        Astuce : cliquer un peu à côté ne fonctionne pas.
+      </div>
+    </div>
+
+    <div class="emoji-cursor-zone" id="emoji-zone">
+      Survole cette zone : ton curseur mental devient un emoji géant.
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const fleeBtn = document.getElementById("flee-btn");
+      fleeBtn.addEventListener("mousemove", (e) => {
+        const rect = fleeBtn.getBoundingClientRect();
+        const offsetX = e.clientX - rect.left;
+        const offsetY = e.clientY - rect.top;
+        if (offsetX > 0 && offsetX < rect.width && offsetY > 0 && offsetY < rect.height) {
+          fleeBtn.style.position = "absolute";
+          const randX = Math.random() * (window.innerWidth - rect.width);
+          const randY = Math.random() * (window.innerHeight - rect.height - 50) + 30;
+          fleeBtn.style.left = randX + "px";
+          fleeBtn.style.top = randY + "px";
+        }
+      });
+
+      const selfClickBtn = document.getElementById("self-click-btn");
+      const selfClickLog = document.getElementById("self-click-log");
+      let autoClickCount = 0;
+
+      selfClickBtn.addEventListener("click", () => {
+        autoClickCount++;
+        selfClickLog.textContent = "Nombre de clics auto : " + autoClickCount;
+      });
+
+      setInterval(() => {
+        selfClickBtn.click();
+      }, 2000);
+
+      const chaosInput = document.getElementById("chaos-input");
+      const chaosStrings = ["LOL", "???", "🐸🐸🐸", "NOPE", "¯\\_(ツ)_/¯", "42"];
+      chaosInput.addEventListener("input", () => {
+        const random = chaosStrings[Math.floor(Math.random() * chaosStrings.length)];
+        chaosInput.value = random;
+      });
+
+      const pixelCheckbox = document.getElementById("pixel-perfect-checkbox");
+      pixelCheckbox.addEventListener("click", (e) => {
+        const rect = pixelCheckbox.getBoundingClientRect();
+        const dx = Math.abs(e.clientX - (rect.left + rect.width / 2));
+        const dy = Math.abs(e.clientY - (rect.top + rect.height / 2));
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance > 3) {
+          e.preventDefault();
+          alert("Tu n'étais pas assez précis. Réessaie.");
+        }
+      });
+
+      const emojiZone = document.getElementById("emoji-zone");
+      emojiZone.addEventListener("mousemove", () => {
+        emojiZone.textContent = "🦄🚀🍕✨ Tu as maintenant un curseur émotionnel géant (dans ta tête).";
+      });
+      emojiZone.addEventListener("mouseleave", () => {
+        emojiZone.textContent = "Survole cette zone : ton curseur mental devient un emoji géant.";
+      });
+    });
+  </script>
+</body>
+</html>

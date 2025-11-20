@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BAD UI – Design atroce</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      cursor: default;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(45deg, #ff0000, #00ff00, #0000ff);
+      background-size: 400% 400%;
+      animation: bgShift 3s infinite alternate;
+      color: #222;
+    }
+    @keyframes bgShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(180deg); }
+    }
+    @keyframes tilt {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(0.5deg); }
+      100% { transform: rotate(-0.5deg); }
+    }
+    body {
+      animation: tilt 4s infinite alternate;
+    }
+    :focus {
+      outline: none;
+    }
+    header {
+      background: rgba(255, 255, 0, 0.7);
+      padding: 10px;
+      border-bottom: 5px dotted hotpink;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+    }
+    header a {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11px;
+      color: blue;
+    }
+    main {
+      padding: 10px;
+    }
+    .tiny-text {
+      font-size: 9px;
+      color: #ccc;
+    }
+    .section-grid-bad {
+      display: grid;
+      grid-template-columns: 3fr 1fr 2fr;
+      gap: 3px;
+    }
+    .bad-card {
+      border: 4px dashed purple;
+      padding: 7px;
+      background: rgba(255, 255, 0, 0.7);
+      margin: 1px;
+    }
+    .rainbow-button {
+      padding: 10px 20px;
+      border: 4px ridge gold;
+      background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+      background-size: 400% 400%;
+      animation: rainbowMove 1s infinite linear;
+      color: white;
+      font-weight: bold;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px 5px white;
+    }
+    @keyframes rainbowMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .huge-on-hover {
+      transition: transform 0.1s ease;
+    }
+    .huge-on-hover:hover {
+      transform: scale(3) rotate(5deg);
+    }
+    .crazy-image {
+      display: block;
+      margin: 10px auto;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 8px solid lime;
+      animation: spinFast 1s linear infinite;
+    }
+    @keyframes spinFast {
+      from { transform: rotate(0deg) scale(1); }
+      to { transform: rotate(720deg) scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎨 Design volontairement atroce</h1>
+    <a href="index.html">← Retour à l'accueil</a>
+  </header>
+  <main>
+    <p class="tiny-text">
+      Couleurs, typographies et effets… tous les curseurs à fond, sans aucun remord.
+    </p>
+
+    <div class="section-grid-bad">
+      <div class="bad-card">
+        <p style="font-size:9px; color:#ddd;">
+          Ce texte est super important, mais le designer a décidé
+          qu'il serait discret. Très discret. Trop discret.
+        </p>
+        <p style="font-size:26px; color:#00f;">
+          Ce texte, en revanche, ne sert à rien.
+        </p>
+      </div>
+      <div class="bad-card">
+        <button class="rainbow-button huge-on-hover">
+          BTN PRIMAIRE ?
+        </button>
+      </div>
+      <div class="bad-card">
+        <p style="font-family:'Times New Roman',serif;">Titre</p>
+        <p style="font-family:'Courier New',monospace;">Sous-titre</p>
+        <p style="font-family:'Papyrus',fantasy;">Texte courant</p>
+        <p style="font-family:'Impact',sans-serif;">Note de bas de page</p>
+      </div>
+    </div>
+
+    <img class="crazy-image" src="https://via.placeholder.com/80" alt="Image qui donne la nausée">
+  </main>
+</body>
+</html>

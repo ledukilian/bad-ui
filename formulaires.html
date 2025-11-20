@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BAD UI – Formulaires impossibles</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      cursor: default;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(45deg, #ff0000, #00ff00, #0000ff);
+      background-size: 400% 400%;
+      animation: bgShift 3s infinite alternate;
+      color: #222;
+    }
+    @keyframes bgShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(180deg); }
+    }
+    @keyframes tilt {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(0.5deg); }
+      100% { transform: rotate(-0.5deg); }
+    }
+    body {
+      animation: tilt 4s infinite alternate;
+    }
+    :focus {
+      outline: none;
+    }
+    header {
+      background: rgba(255, 255, 0, 0.7);
+      padding: 10px;
+      border-bottom: 5px dotted hotpink;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+    }
+    header a {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11px;
+      color: blue;
+    }
+    main {
+      padding: 10px;
+    }
+    .bad-form label {
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .bad-form input {
+      border: 3px inset red;
+      padding: 3px;
+      width: 100%;
+      margin-bottom: 5px;
+    }
+    .bad-form small {
+      font-size: 8px;
+      color: #999;
+    }
+    .rainbow-button {
+      padding: 10px 20px;
+      border: 4px ridge gold;
+      background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+      background-size: 400% 400%;
+      animation: rainbowMove 1s infinite linear;
+      color: white;
+      font-weight: bold;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px 5px white;
+    }
+    @keyframes rainbowMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .tiny-text {
+      font-size: 9px;
+      color: #ccc;
+    }
+    .fake-captcha {
+      border: 2px solid #555;
+      padding: 5px;
+      background: #eee;
+      font-size: 11px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧪 Formulaires volontairement inutilisables</h1>
+    <a href="index.html">← Retour à l'accueil</a>
+  </header>
+  <main>
+    <form class="bad-form" onsubmit="return false;">
+      <label for="name-input">Nom complet (seront remplacés par des 🐸) :</label>
+      <input id="name-input" type="text" placeholder="Tape ton nom">
+      <small>Cet input ne respecte absolument pas ta volonté.</small><br>
+
+      <label for="email-input">Email (doit se terminer par .pizza) :</label>
+      <input id="email-input" type="email" placeholder="exemple@domaine.pizza">
+      <small>Tout autre domaine sera considéré comme hérétique.</small><br>
+
+      <label for="age-input">Âge (nombres premiers uniquement) :</label>
+      <input id="age-input" type="number" min="1" max="150" placeholder="Ex: 23">
+      <small>Les nombres non premiers seront humiliés.</small><br>
+
+      <label for="pw-input">Mot de passe (affiché en clair) :</label>
+      <input id="pw-input" type="text" placeholder="Mot de passe ultra secret">
+      <small>Ne t’inquiète pas, on ne chiffre rien.</small><br>
+
+      <button id="submit-bad-form" type="submit" class="rainbow-button">
+        Envoyer (et tout effacer)
+      </button>
+    </form>
+
+    <div id="bad-form-message" class="tiny-text"></div>
+
+    <div class="fake-captcha">
+      <p>CAPTCHA : Êtes-vous un robot ?</p>
+      <label><input type="radio" name="robot"> Oui</label>
+      <label><input type="radio" name="robot"> Oui</label>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const nameInput = document.getElementById("name-input");
+      nameInput.addEventListener("input", () => {
+        const frogs = "🐸".repeat(nameInput.value.length);
+        nameInput.value = frogs;
+      });
+
+      const badFormMessage = document.getElementById("bad-form-message");
+      const submitBadForm = document.getElementById("submit-bad-form");
+      submitBadForm.addEventListener("click", () => {
+        badFormMessage.textContent = "Erreur : tout est faux, recommence. (Rien n'a été envoyé.)";
+        document.querySelector(".bad-form").reset();
+      });
+
+      const emailInput = document.getElementById("email-input");
+      emailInput.addEventListener("blur", () => {
+        if (!emailInput.value.endsWith(".pizza")) {
+          alert("Adresse email invalide : seul le domaine .pizza est accepté.");
+        }
+      });
+
+      const ageInput = document.getElementById("age-input");
+      function isPrime(n) {
+        n = Number(n);
+        if (n <= 1) return false;
+        if (n <= 3) return true;
+        if (n % 2 === 0 || n % 3 === 0) return false;
+        for (let i = 5; i * i <= n; i += 6) {
+          if (n % i === 0 || n % (i + 2) === 0) return false;
+        }
+        return true;
+      }
+      ageInput.addEventListener("blur", () => {
+        if (ageInput.value && !isPrime(ageInput.value)) {
+          alert("Âge invalide : seuls les nombres premiers sont acceptés.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
